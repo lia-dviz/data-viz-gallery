@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lili Data Viz Gallery</title>
+    <title>Data Viz Gallery</title>
     <link rel="icon" type="image/jpeg" href="img/logo.jpeg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,29 +14,63 @@
 <body>
     <div class="container">
         <header class="main-header">
-            <div class="brand-container">
-                <img src="img/logo.jpeg" alt="Logo" class="brand-logo">
-                <h1 class="brand-title">lili data viz gallery</h1>
+            <div class="header-top">
+                <div class="brand-container">
+                    <img src="img/logo.jpeg" alt="Logo" class="brand-logo">
+                    <h1 class="brand-title">data viz gallery</h1>
+                </div>
+                
+                <nav class="social-links">
+                    <a href="https://github.com/lia-dviz" target="_blank" aria-label="GitHub">
+                        <i class="ti ti-brand-github"></i>
+                    </a>
+                    <a href="https://lia-dviz.github.io/portfolio/" target="_blank" aria-label="Website">
+                        <i class="ti ti-world"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/lia-dviz" target="_blank" aria-label="LinkedIn">
+                        <i class="ti ti-brand-linkedin"></i>
+                    </a>
+                    <a href="mailto:lili.develop.work@gmail.com" aria-label="Gmail">
+                        <i class="ti ti-mail"></i>
+                    </a>
+                </nav>
             </div>
-            
-            <nav class="social-links">
-                <a href="https://github.com/lia-dviz" target="_blank" aria-label="GitHub">
-                    <i class="ti ti-brand-github"></i>
-                </a>
-                <a href="https://lia-dviz.github.io/portfolio/" target="_blank" aria-label="Website">
-                    <i class="ti ti-world"></i>
-                </a>
-                <a href="https://linkedin.com/in/lia-q" target="_blank" aria-label="LinkedIn">
-                    <i class="ti ti-brand-linkedin"></i>
-                </a>
-                <a href="mailto:lili.develop.work@gmail.com" aria-label="Gmail">
-                    <i class="ti ti-mail"></i>
-                </a>
-            </nav>
+            <p class="gallery-description">
+                This is an ongoing collaborative project where we bring together small personal projects to build an interactive data visualization gallery centered on D3, alongside HTML Canvas, Plotly Dash, and React.
+            </p>
         </header>
 
         <main class="content">
             <div class="project-gallery">
+                <article class="project-card">
+                    <div class="project-media">
+                        <a href="viz/worst-halloween-candies/index.html" target="_blank">
+                            <img src="img/hallowen-candy-power.gif" alt="Hallowen Candies">
+                        </a>
+                    </div>
+                    <div class="project-info">
+                        <h3><a href="viz/worst-halloween-candies/index.html" target="_blank">Worst Hallowen Candies Viz</a></h3>
+                        <div class="tags">
+                            <span class="tag"><i class="ti ti-brand-javascript"></i> JavaScript</span>
+                            <span class="tag"><i class="ti ti-chart-dots"></i> D3.js</span>
+                        </div>
+                    </div>
+                </article>   
+                <article class="project-card">
+                    <div class="project-media">
+                        <a href="viz/radial-atlas/index.html" target="_blank">
+                            <img src="img/radial-atlas.gif" alt="Radial Atlas">
+                        </a>
+                    </div>
+                    <div class="project-info">
+                        <h3><a href="viz/radial-atlas/index.html" target="_blank">Radial Knowledge Atlas</a></h3>
+                        <div class="tags">
+                            <span class="tag"><i class="ti ti-brand-javascript"></i> JavaScript</span>
+                            <span class="tag"><i class="ti ti-chart-dots"></i> D3.js</span>
+                            <span class="tag"><i class="ti ti-brand-html5"></i> Canvas</span>
+                        </div>
+                    </div>
+                </article>                          
                 <article class="project-card">
                     <div class="project-media">
                         <img src="img/read.gif" alt="Reading Dashboard" class="zoomable-img">
@@ -121,12 +155,12 @@
 
                 <article class="project-card">
                     <div class="project-media">
-                        <a href="viz/flow-map/index.html" target="_blank">
+                        <a href="viz/trade-flow-map/index.html" target="_blank">
                             <img src="img/map.gif" alt="Brazil Trade Flow Map">
                         </a>
                     </div>
                     <div class="project-info">
-                        <h3><a href="viz/flow-map/index.html" target="_blank">Brazil Trade Flow Map</a></h3>
+                        <h3><a href="viz/trade-flow-map/index.html" target="_blank">Brazil Trade Flow Map</a></h3>
                         <div class="tags">
                             <span class="tag"><i class="ti ti-brand-javascript"></i> JavaScript</span>
                             <span class="tag"><i class="ti ti-chart-dots"></i> D3.js</span>
@@ -152,6 +186,15 @@
         </main>
 
         <footer class="main-footer">
+            <span class="contributors-label">Made by:</span>
+            <div class="contributors-list">
+                <a href="https://github.com/lia-dviz" target="_blank" aria-label="lia-dviz on GitHub" class="contributor-link">
+                    <img src="https://github.com/lia-dviz.png" alt="lia-dviz" class="contributor-avatar">
+                </a>
+                <a href="https://github.com/juli-ss" target="_blank" aria-label="juli-ss on GitHub" class="contributor-link">
+                    <img src="https://github.com/juli-ss.png" alt="juli-ss" class="contributor-avatar">
+                </a>
+            </div>
         </footer>
     </div>
 

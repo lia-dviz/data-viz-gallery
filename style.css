@@ -22,11 +22,18 @@ body {
 
 .main-header {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  gap: 14px;
   margin-bottom: 20px;
   border-bottom: 1px solid #f0e6e8;
   padding-bottom: 24px;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
 }
 
 .brand-container {
@@ -47,6 +54,13 @@ body {
   font-weight: 700;
   letter-spacing: -0.5px;
   color: #1b1b1b;
+}
+
+.gallery-description {
+  max-width: 760px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #574f51;
 }
 
 .social-links {
@@ -200,7 +214,7 @@ body {
   border: 1px solid #f0e6e8;
   padding: 5px 10px;
   font-size: 10px;
-  color: #7a6669;
+  color: #574f51;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -213,11 +227,44 @@ body {
 
 .main-footer {
   display: flex;
-  justify-content: flex-end;
-  padding-top: 50px;
-  padding-bottom: 20px;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-top: 32px;
+  padding-bottom: 24px;
   border-top: 1px solid #f0e6e8;
   margin-top: 40px;
+}
+
+.contributors-label {
+  font-size: 14px;
+  color: #8c7377;
+}
+
+.contributors-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.contributor-link {
+  display: inline-flex;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+}
+
+.contributor-link:hover {
+  transform: translateY(-2px);
+}
+
+.contributor-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #e2d1d4;
+  display: block;
 }
 
 .footer-tea {
@@ -240,10 +287,14 @@ body {
 
 @media (max-width: 650px) {
   .main-header {
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+
+  .header-top {
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
-    margin-bottom: 30px;
   }
 
   .project-gallery {

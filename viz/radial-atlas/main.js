@@ -86,12 +86,12 @@ function buildHierarchyGraph(topics) {
     .sum(d => (d.children ? 0 : d.count))
     .sort((a, b) => b.value - a.value);
 
-  const isMobile = window.innerWidth <= 768;
+  const isMobile = width <= 768;
 
-  const cx = isMobile ? width * 0.54 : width * 0.44;
-  const cy = isMobile ? height * 0.34 : height * 0.50;
+  const cx = isMobile ? width * 0.62 : width * 0.44;
+  const cy = height * 0.50;
   const maxRadius = isMobile
-    ? Math.min(width * 0.36, height * 0.25)
+    ? Math.min(width * 0.34, height * 0.38)
     : Math.min(width * 0.46, height * 0.44);
 
   const startAngle = -Math.PI * 0.72;
@@ -114,16 +114,14 @@ function buildHierarchyGraph(topics) {
 
   const radiusScale = d3.scaleSqrt()
     .domain(d3.extent(hierarchy.descendants().filter(d => d.depth > 0), d => d.value))
-    .range(isMobile ? [1.6, 11] : [2.2, 22]);
+    .range(isMobile ? [1.5, 11] : [2.2, 22]);
 
   const nodes = [];
   const links = [];
 
-  const labelAnchorX = isMobile ? width * 0.56 : cx - maxRadius * 0.52;
-  const labelSpacing = isMobile ? 19 : 24;
-  const startY = isMobile
-    ? cy + maxRadius + 30
-    : cy - ((domains.length - 1) * labelSpacing) / 2;
+  const labelAnchorX = cx - maxRadius * 0.52;
+  const labelSpacing = isMobile ? 18 : 24;
+  const startY = cy - ((domains.length - 1) * labelSpacing) / 2;
 
   domains.forEach((d, idx) => {
     d.xPos = labelAnchorX;
@@ -158,7 +156,7 @@ function buildHierarchyGraph(topics) {
     });
   });
 
-  return { nodes, links, domains, cx, cy, maxRadius, ringRadii };
+  return { nodes, links, domains, cx, cy, maxRadius, ringRadii, isMobile };
 }
 
 let state = null;
@@ -177,7 +175,7 @@ function isNodeActive(node) {
 
 function draw() {
   if (!state) return;
-  const { nodes, links, domains, cx, cy, ringRadii } = state;
+  const { nodes, links, domains, cx, cy, maxRadius, ringRadii, isMobile } = state;
 
   ctx.clearRect(0, 0, width, height);
 
@@ -197,7 +195,7 @@ function draw() {
     ctx.moveTo(link.source.xPos, link.source.yPos);
 
     if (link.source.isLabelNode) {
-      const cp1x = link.source.xPos + 75;
+      const cp1x = link.source.xPos + maxRadius * 0.24;
       const cp1y = link.source.yPos;
       const cp2x = cx + (link.target.xPos - cx) * 0.45;
       const cp2y = cy + (link.target.yPos - cy) * 0.45;
@@ -243,7 +241,7 @@ function draw() {
     }
   });
 
-  ctx.font = "500 12px Inter, system-ui, sans-serif";
+  ctx.font = isMobile ? "500 10px Inter, system-ui, sans-serif" : "500 12px Inter, system-ui, sans-serif";
   ctx.textAlign = "right";
   ctx.textBaseline = "middle";
 
@@ -251,10 +249,10 @@ function draw() {
     const active = !selectedDomain || selectedDomain === d.domainName;
     ctx.globalAlpha = active ? 1 : 0.3;
     ctx.fillStyle = selectedDomain === d.domainName ? colorScale(d.domainName) : "#555";
-    ctx.fillText(d.label, d.xPos - 10, d.yPos);
+    ctx.fillText(d.label, d.xPos - 8, d.yPos);
 
     ctx.beginPath();
-    ctx.arc(d.xPos, d.yPos, 2.5, 0, Math.PI * 2);
+    ctx.arc(d.xPos, d.yPos, isMobile ? 2 : 2.5, 0, Math.PI * 2);
     ctx.fillStyle = colorScale(d.domainName);
     ctx.fill();
   });
@@ -265,7 +263,7 @@ function draw() {
 function findNodeAt(mx, my) {
   if (!state) return null;
   for (const d of state.domains) {
-    if (mx >= d.xPos - 210 && mx <= d.xPos + 8 && Math.abs(my - d.yPos) <= 10) {
+    if (mx >= d.xPos - 140 && mx <= d.xPos + 8 && Math.abs(my - d.yPos) <= 10) {
       return d;
     }
   }

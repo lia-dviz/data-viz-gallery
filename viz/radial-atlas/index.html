@@ -9,25 +9,41 @@
 <body>
   <div class="tooltip" id="tooltip"></div>
 
-  <aside class="side-note">
-    <span class="badge">D3.js + HTML5 Canvas</span>
-    <h1>Radial Knowledge Atlas</h1>
-    <p>
-      This visualization maps the hierarchical structure of global research output across concentric rings:
-      from <strong>domains</strong> (on the left) to <strong>fields</strong>, <strong>subfields</strong>, and
-      <strong>specific topics</strong> along the outer edges.
-    </p>
-    <p>
-      Each circle's radius reflects the volume of indexed publications, while curved bundles reveal
-      how disciplines branch out.
-    </p>
-    <div class="meta" id="status-text">
-      Loading data from the OpenAlex API...
+  <main class="page-layout">
+    <div class="chart-area">
+      <canvas id="chart"></canvas>
     </div>
-    <button id="reset-btn">Clear filter</button>
-  </aside>
 
-  <canvas id="chart"></canvas>
+    <aside class="side-note">
+      <span class="badge">D3.js + HTML5 Canvas</span>
+      <h1>Radial Knowledge Atlas</h1>
+      <p>
+        This visualization maps the hierarchical structure of global research output across concentric rings:
+        from <strong>domains</strong> (on the left) to <strong>fields</strong>, <strong>subfields</strong>, and
+        <strong>specific topics</strong> along the outer edges.
+      </p>
+      <p>
+        Each circle's radius reflects the volume of indexed publications, while curved bundles reveal
+        how disciplines branch out.
+      </p>
+      <div class="meta" id="status-text">
+        Loading data from the OpenAlex API...
+      </div>
+      <button id="reset-btn">Clear filter</button>
+    </aside>
+  </main>
+
+  <footer class="contributors-footer">
+    <span>Made by:</span>
+    <div class="contributors-avatars">
+      <a href="https://github.com/lia-dviz" target="_blank" rel="noopener noreferrer" aria-label="lia-dviz">
+        <img src="https://github.com/lia-dviz.png?size=80" alt="lia-dviz" />
+      </a>
+      <a href="https://github.com/juli-ss" target="_blank" rel="noopener noreferrer" aria-label="juli-ss">
+        <img src="https://github.com/juli-ss.png?size=80" alt="juli-ss" />
+      </a>
+    </div>
+  </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
   <script src="main.js"></script>

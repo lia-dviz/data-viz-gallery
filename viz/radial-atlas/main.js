@@ -1,16 +1,17 @@
 const canvas = document.getElementById("chart");
+const chartArea = document.querySelector(".chart-area");
 const ctx = canvas.getContext("2d");
 const tooltip = document.getElementById("tooltip");
 const statusText = document.getElementById("status-text");
 const resetBtn = document.getElementById("reset-btn");
 
-let width = window.innerWidth;
-let height = window.innerHeight;
+let width = chartArea.clientWidth || window.innerWidth;
+let height = chartArea.clientHeight || window.innerHeight;
 const dpr = window.devicePixelRatio || 1;
 
 function resizeCanvas() {
-  width = window.innerWidth;
-  height = window.innerHeight;
+  width = chartArea.clientWidth || window.innerWidth;
+  height = chartArea.clientHeight || window.innerHeight;
   canvas.width = width * dpr;
   canvas.height = height * dpr;
   canvas.style.width = width + "px";
@@ -85,9 +86,13 @@ function buildHierarchyGraph(topics) {
     .sum(d => (d.children ? 0 : d.count))
     .sort((a, b) => b.value - a.value);
 
-  const cx = width * 0.44;
-  const cy = height * 0.50;
-  const maxRadius = Math.min(width * 0.46, height * 0.44);
+  const isMobile = window.innerWidth <= 768;
+
+  const cx = isMobile ? width * 0.54 : width * 0.44;
+  const cy = isMobile ? height * 0.34 : height * 0.50;
+  const maxRadius = isMobile
+    ? Math.min(width * 0.36, height * 0.25)
+    : Math.min(width * 0.46, height * 0.44);
 
   const startAngle = -Math.PI * 0.72;
   const totalAngle = Math.PI * 1.52;
@@ -109,14 +114,16 @@ function buildHierarchyGraph(topics) {
 
   const radiusScale = d3.scaleSqrt()
     .domain(d3.extent(hierarchy.descendants().filter(d => d.depth > 0), d => d.value))
-    .range([2.2, 22]);
+    .range(isMobile ? [1.6, 11] : [2.2, 22]);
 
   const nodes = [];
   const links = [];
 
-  const labelAnchorX = cx - maxRadius * 0.52;
-  const labelSpacing = 24;
-  const startY = cy - ((domains.length - 1) * labelSpacing) / 2;
+  const labelAnchorX = isMobile ? width * 0.56 : cx - maxRadius * 0.52;
+  const labelSpacing = isMobile ? 19 : 24;
+  const startY = isMobile
+    ? cy + maxRadius + 30
+    : cy - ((domains.length - 1) * labelSpacing) / 2;
 
   domains.forEach((d, idx) => {
     d.xPos = labelAnchorX;
@@ -296,8 +303,8 @@ canvas.addEventListener("mousemove", e => {
   if (hit) {
     canvas.style.cursor = "pointer";
     tooltip.style.opacity = 1;
-    tooltip.style.left = Math.min(e.clientX + 14, width - 260) + "px";
-    tooltip.style.top = Math.min(e.clientY + 14, height - 90) + "px";
+    tooltip.style.left = Math.min(e.clientX + 14, window.innerWidth - 260) + "px";
+    tooltip.style.top = Math.min(e.clientY + 14, window.innerHeight - 90) + "px";
     tooltip.innerHTML = `
       <div class="sub">${levelNames[hit.depth] || "Category"} • ${hit.domainName}</div>
       <strong>${hit.label}</strong><br/>
@@ -317,6 +324,35 @@ canvas.addEventListener("click", () => {
     draw();
   }
 });
+
+canvas.addEventListener("touchstart", e => {
+  const touch = e.touches[0];
+  if (!touch) return;
+  const rect = canvas.getBoundingClientRect();
+  const mx = touch.clientX - rect.left;
+  const my = touch.clientY - rect.top;
+
+  const hit = findNodeAt(mx, my);
+  hoveredNode = hit;
+
+  if (hit) {
+    selectedDomain = selectedDomain === hit.domainName ? null : hit.domainName;
+    resetBtn.classList.toggle("visible", Boolean(selectedDomain));
+    tooltip.style.opacity = 1;
+    tooltip.style.left = Math.min(touch.clientX + 10, window.innerWidth - 240) + "px";
+    tooltip.style.top = Math.min(touch.clientY + 14, window.innerHeight - 90) + "px";
+    tooltip.innerHTML = `
+      <div class="sub">${levelNames[hit.depth] || "Category"} • ${hit.domainName}</div>
+      <strong>${hit.label}</strong><br/>
+      <span class="sub">Publications: ${Math.round(hit.value).toLocaleString("en-US")}</span>
+    `;
+  } else {
+    selectedDomain = null;
+    resetBtn.classList.remove("visible");
+    tooltip.style.opacity = 0;
+  }
+  draw();
+}, { passive: true });
 
 resetBtn.addEventListener("click", () => {
   selectedDomain = null;

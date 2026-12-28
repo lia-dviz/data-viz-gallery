@@ -12,11 +12,11 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <header class="main-header">
+    <header class="main-header">
+        <div class="header-inner">
             <div class="header-top">
                 <div class="brand-container">
-                    <img src="img/logo.jpeg" alt="Logo" class="brand-logo">
+                    <img src="img/logo.png" alt="Logo" class="brand-logo">
                     <h1 class="brand-title">data viz gallery</h1>
                 </div>
                 
@@ -35,13 +35,61 @@
                     </a>
                 </nav>
             </div>
-            <p class="gallery-description">
-                This is an ongoing collaborative project where we bring together small personal projects to build an interactive data visualization gallery centered on D3, alongside HTML Canvas, Plotly Dash, and React.
-            </p>
-        </header>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="intro-row">
+            <aside class="intro-callout">
+                <i class="ti ti-bulb"></i>
+                <p class="gallery-description">
+                    This is an ongoing collaborative project where we bring together small personal projects to build an interactive data visualization gallery centered on D3, alongside HTML Canvas, Plotly Dash, and React.
+                </p>
+            </aside>
+
+            <div class="intro-contributors">
+                <span class="contributors-label">Contributors:</span>
+                <div class="contributors-list">
+                    <a href="https://github.com/lia-dviz" target="_blank" aria-label="lia-dviz on GitHub" class="contributor-link">
+                        <img src="https://github.com/lia-dviz.png" alt="lia-dviz" class="contributor-avatar">
+                    </a>
+                    <a href="https://github.com/juli-ss" target="_blank" aria-label="juli-ss on GitHub" class="contributor-link">
+                        <img src="https://github.com/juli-ss.png" alt="juli-ss" class="contributor-avatar">
+                    </a>
+                </div>
+            </div>
+        </div>
 
         <main class="content">
             <div class="project-gallery">
+                <article class="project-card">
+                    <div class="project-media">
+                        <a href="viz/esg-chart/" target="_blank">
+                            <img src="img/esg-map.gif" alt="ESG & Technologies Industrial Chart">
+                        </a>
+                    </div>
+                    <div class="project-info">
+                        <h3><a href="viz/esg-chart/index.html" target="_blank">ESG & Technologies Industrial Chart</a></h3>
+                        <div class="tags">
+                            <span class="tag"><i class="ti ti-brand-javascript"></i> JavaScript</span>
+                            <span class="tag"><i class="ti ti-chart-dots"></i> D3.js</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-media">
+                        <a href="viz/skills-map-chart/" target="_blank">
+                            <img src="img/skill-map.gif" alt="Skill map chart for e-commerce company">
+                        </a>
+                    </div>
+                    <div class="project-info">
+                        <h3><a href="viz/skills-map-chart/index.html" target="_blank">Skill Map Chart for e-commerce Company</a></h3>
+                        <div class="tags">
+                            <span class="tag"><i class="ti ti-brand-javascript"></i> JavaScript</span>
+                            <span class="tag"><i class="ti ti-chart-dots"></i> D3.js</span>
+                        </div>
+                    </div>
+                </article>
                 <article class="project-card">
                     <div class="project-media">
                         <a href="viz/worst-halloween-candies/index.html" target="_blank">
@@ -83,7 +131,7 @@
                             </a>
                         </div>
                         <div class="tags">
-                            <span class="tag"><i class="ti ti-chart-bar"></i> Business Intelligence</span>
+                            <span class="tag"><i class="ti ti-chart-bar"></i> BI</span>
                             <span class="tag"><i class="ti ti-brand-javascript"></i> JavaScript</span>
                             <span class="tag"><i class="ti ti-chart-dots"></i> D3.js</span>
                             <span class="tag"><i class="ti ti-brand-react"></i> React</span>
@@ -100,7 +148,7 @@
                     <div class="project-info">
                         <h3><a href="viz/cereal-yield/index.html" target="_blank">Cereal Yield vs Fertilizer Use</a></h3>
                         <div class="tags">
-                            <span class="tag"><i class="ti ti-chart-bar"></i> Business Intelligence</span>
+                            <span class="tag"><i class="ti ti-chart-bar"></i> BI</span>
                             <span class="tag"><i class="ti ti-brand-javascript"></i> JavaScript</span>
                             <span class="tag"><i class="ti ti-chart-dots"></i> D3.js</span>
                         </div>
@@ -131,7 +179,6 @@
                         <div class="tags">
                             <span class="tag"><i class="ti ti-api"></i> fast-api</span>
                             <span class="tag"><i class="ti ti-database"></i> dbt</span>
-                            <span class="tag"><i class="ti ti-brand-python"></i> python</span>
                             <span class="tag"><i class="ti ti-cpu"></i> prefect</span>
                             <span class="tag"><i class="ti ti-chart-dots"></i> d3.js</span>
                         </div>
@@ -186,15 +233,20 @@
         </main>
 
         <footer class="main-footer">
-            <span class="contributors-label">Made by:</span>
-            <div class="contributors-list">
-                <a href="https://github.com/lia-dviz" target="_blank" aria-label="lia-dviz on GitHub" class="contributor-link">
-                    <img src="https://github.com/lia-dviz.png" alt="lia-dviz" class="contributor-avatar">
-                </a>
-                <a href="https://github.com/juli-ss" target="_blank" aria-label="juli-ss on GitHub" class="contributor-link">
-                    <img src="https://github.com/juli-ss.png" alt="juli-ss" class="contributor-avatar">
-                </a>
+            <div class="footer-left">
+                <span class="contributors-label">Made by:</span>
+                <div class="contributors-list">
+                    <a href="https://github.com/lia-dviz" target="_blank" aria-label="lia-dviz on GitHub" class="contributor-link">
+                        <img src="https://github.com/lia-dviz.png" alt="lia-dviz" class="contributor-avatar">
+                    </a>
+                    <a href="https://github.com/juli-ss" target="_blank" aria-label="juli-ss on GitHub" class="contributor-link">
+                        <img src="https://github.com/juli-ss.png" alt="juli-ss" class="contributor-avatar">
+                    </a>
+                </div>
             </div>
+            <p class="footer-contribute">
+                Want to contribute? Open a <a href="https://github.com/lia-dviz" target="_blank">Pull Request</a> on GitHub.
+            </p>
         </footer>
     </div>
 

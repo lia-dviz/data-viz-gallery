@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills Map (Demo)</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <div class="widget-card">
+    <header class="widget-topbar">
+      <div class="topbar-left">
+        <button id="toggle-sidebar" class="icon-btn" title="Toggle Inspector">☰</button>
+        <span class="topbar-title">Skills Map (Demo)</span>
+      </div>
+      <span class="topbar-subtitle">By category</span>
+    </header>
+
+    <div class="widget-toolbar">
+      <div class="stats-group">
+        <h1>All Skills</h1>
+        <span id="stats-summary" class="stats-meta">85 Skills · 145 links · 10 categories</span>
+      </div>
+
+      <div class="filters-group">
+        <select id="filter-category" class="pill-select">
+          <option value="all">Category</option>
+        </select>
+        <select id="filter-tool" class="pill-select">
+          <option value="all">Tool</option>
+          <option value="api">API</option>
+          <option value="cli">CLI</option>
+          <option value="docs">Docs</option>
+        </select>
+        <select id="filter-links" class="pill-select">
+          <option value="all">Links</option>
+          <option value="cross">Cross-category</option>
+          <option value="internal">Internal only</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="workspace-body">
+      <aside id="left-sidebar" class="sidebar-panel">
+        <div class="sidebar-section">
+          <div class="sidebar-heading">Layers</div>
+          <label class="toggle-row">
+            <span>Skill labels</span>
+            <input type="checkbox" id="toggle-labels" checked>
+            <span class="switch-ui"></span>
+          </label>
+          <label class="toggle-row">
+            <span>Curved cross-links</span>
+            <input type="checkbox" id="toggle-curves" checked>
+            <span class="switch-ui"></span>
+          </label>
+          <label class="toggle-row">
+            <span>Weighted stroke</span>
+            <input type="checkbox" id="toggle-weights" checked>
+            <span class="switch-ui"></span>
+          </label>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-heading">Quick Focus Skill</div>
+          <select id="select-skill" class="sidebar-select">
+            <option value="">None (Hover to inspect)</option>
+          </select>
+        </div>
+
+        <div class="sidebar-section sidebar-grow">
+          <div class="sidebar-heading">Sectors</div>
+          <div id="sector-chips" class="sector-list"></div>
+        </div>
+
+        <button id="reset-all-btn" class="secondary-btn">Reset view & filters</button>
+      </aside>
+
+      <main class="canvas-container" id="graph-container">
+        <svg id="skills-svg"></svg>
+
+        <div id="node-tooltip" class="tooltip-card">
+          <div class="tooltip-title" id="tt-title">Hover through a Skill or Category to inspect</div>
+          <div class="tooltip-meta" id="tt-meta">85 Skills · 145 links across 10 sectors</div>
+          <div class="tooltip-tags" id="tt-tags">Move pointer over any node to trace links</div>
+        </div>
+
+        <div class="legend-bar">
+          <span class="legend-dot"></span>
+          <span>Color: category  Size: number of links  Thickness: link weight</span>
+        </div>
+
+        <div class="zoom-controls">
+          <button id="zoom-in" title="Zoom In">+</button>
+          <button id="zoom-out" title="Zoom Out">−</button>
+          <button id="zoom-fit" title="Reset View">Fit</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo Version - Industrial ESG & Technologies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="legend-panel">
+      <div id="tech-grid" class="tech-grid"></div>
+    </header>
+
+    <section class="chart-stage">
+      <aside class="side-panel">
+        <div class="panel-block">
+          <h3>Status filter</h3>
+          <div id="status-filters" class="filter-group">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="critical">Critical</button>
+            <button type="button" class="filter-btn" data-filter="moderate">Moderate</button>
+            <button type="button" class="filter-btn" data-filter="target">On-target</button>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <h3>Layers & display</h3>
+          <label class="toggle-row">
+            <span>Sub-wedge labels</span>
+            <input type="checkbox" id="toggle-sublabels" checked>
+            <span class="toggle-ui"></span>
+          </label>
+          <label class="toggle-row">
+            <span>Technology ring</span>
+            <input type="checkbox" id="toggle-ring" checked>
+            <span class="toggle-ui"></span>
+          </label>
+          <label class="toggle-row">
+            <span>Threshold rings</span>
+            <input type="checkbox" id="toggle-thresholds" checked>
+            <span class="toggle-ui"></span>
+          </label>
+        </div>
+
+        <div class="panel-block">
+          <h3>Quick overview</h3>
+          <div id="inspector-box" class="inspector-box">
+            <p class="inspector-title">Plant ESG Matrix</p>
+            <p class="inspector-desc">Hover or click any wedge or technology icon to inspect live KPIs, thresholds, and operational notes.</p>
+          </div>
+        </div>
+      </aside>
+
+      <div class="chart-wrapper">
+        <div id="chart-container"></div>
+      </div>
+
+      <aside class="scale-sidebar">
+        <div class="scale-vertical-row">
+          <div class="scale-markers">
+            <div class="marker boundary">
+              <span>Target threshold</span>
+              <div class="tick"></div>
+            </div>
+            <div class="marker high-risk">
+              <span>Critical limit</span>
+              <div class="tick"></div>
+            </div>
+          </div>
+
+          <div class="gradient-bar"></div>
+
+          <div class="scale-axis">
+            <div class="axis-line"></div>
+            <div class="axis-arrow"></div>
+          </div>
+        </div>
+
+        <div class="scale-labels">
+          <span>ESG metric</span>
+          <span>Critical deviation</span>
+          <span>Moderate deviation</span>
+          <span>On-target operation</span>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div id="chart-tooltip" class="chart-tooltip" aria-hidden="true"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

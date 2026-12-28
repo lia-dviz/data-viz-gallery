@@ -1,0 +1,320 @@
+{
+  "technologies": [
+    {
+      "id": "heat-recovery",
+      "name": "Waste heat recovery",
+      "icon": "ti-temperature-sun",
+      "bg": "#bff5ea",
+      "color": "#0d9488"
+    },
+    {
+      "id": "solar-ppa",
+      "name": "Renewable microgrid & PPA",
+      "icon": "ti-solar-panel",
+      "bg": "#bbf7d0",
+      "color": "#15803d"
+    },
+    {
+      "id": "closed-loop-water",
+      "name": "Closed-loop water reuse",
+      "icon": "ti-droplet-cog",
+      "bg": "#c7f2d4",
+      "color": "#166534"
+    },
+    {
+      "id": "scrubber",
+      "name": "Stack emission scrubbers",
+      "icon": "ti-wind",
+      "bg": "#fef08a",
+      "color": "#ca8a04"
+    },
+    {
+      "id": "circular-packaging",
+      "name": "Circular industrial packaging",
+      "icon": "ti-package-export",
+      "bg": "#fed7aa",
+      "color": "#c2410c"
+    },
+    {
+      "id": "smart-metering",
+      "name": "Real-time utility telemetry",
+      "icon": "ti-gauge",
+      "bg": "#fecdd3",
+      "color": "#be123c"
+    },
+    {
+      "id": "ppe-sensors",
+      "name": "Wearable safety telemetry",
+      "icon": "ti-shield-check",
+      "bg": "#fecaca",
+      "color": "#991b1b"
+    },
+    {
+      "id": "supplier-audit",
+      "name": "Tier-1 supplier traceability",
+      "icon": "ti-route",
+      "bg": "#fbcfe8",
+      "color": "#be185d"
+    },
+    {
+      "id": "zero-waste-sort",
+      "name": "Automated scrap sorting",
+      "icon": "ti-recycle",
+      "bg": "#e9d5ff",
+      "color": "#7e22ce"
+    },
+    {
+      "id": "audit-ledger",
+      "name": "Immutable compliance logs",
+      "icon": "ti-file-check",
+      "bg": "#bfdbfe",
+      "color": "#1d4ed8"
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "emissions",
+      "startAngle": -20,
+      "endAngle": 20,
+      "title": [
+        { "text": "GHG", "bold": true },
+        { "text": "emissions", "bold": true }
+      ],
+      "titleRadius": 225,
+      "techs": [
+        "heat-recovery", "solar-ppa", "closed-loop-water", "scrubber", "circular-packaging",
+        "smart-metering", "ppe-sensors", "supplier-audit", "zero-waste-sort", "audit-ledger"
+      ],
+      "subWedges": [
+        {
+          "startAngle": -20,
+          "endAngle": 0,
+          "radius": 136,
+          "metric": "18.4 ktCO2e / yr (limit: 12.0)",
+          "status": "Critical deviation",
+          "label": ["Scope 1", "direct"],
+          "labelRadius": 162,
+          "labelColor": "#374151"
+        },
+        {
+          "startAngle": 0,
+          "endAngle": 20,
+          "radius": 92,
+          "metric": "9.2 ktCO2e / yr (target: 8.5)",
+          "status": "Moderate deviation",
+          "label": ["Scope 2", "energy"],
+          "labelRadius": 134,
+          "labelColor": "#374151"
+        }
+      ]
+    },
+    {
+      "id": "hazardous-inputs",
+      "startAngle": 20,
+      "endAngle": 60,
+      "title": [
+        { "text": "Chemical &", "bold": true },
+        { "text": "solvent load", "bold": true }
+      ],
+      "titleRadius": 235,
+      "techs": ["heat-recovery", "scrubber", "circular-packaging", "smart-metering", "zero-waste-sort"],
+      "subWedges": [
+        {
+          "startAngle": 20,
+          "endAngle": 60,
+          "radius": 250,
+          "metric": "410 t VOCs / yr (limit: 180)",
+          "status": "High-risk zone",
+          "fadeOut": true,
+          "stripes": true
+        }
+      ]
+    },
+    {
+      "id": "energy-intensity",
+      "startAngle": 60,
+      "endAngle": 100,
+      "title": [
+        { "text": "Energy", "bold": true },
+        { "text": "intensity", "bold": false }
+      ],
+      "titleRadius": 235,
+      "techs": [],
+      "subWedges": [
+        {
+          "startAngle": 60,
+          "endAngle": 100,
+          "radius": 58,
+          "metric": "0.42 MWh / t (target: 0.48)",
+          "status": "On-target operation"
+        }
+      ]
+    },
+    {
+      "id": "particulates",
+      "startAngle": 100,
+      "endAngle": 140,
+      "title": [
+        { "text": "Airborne", "bold": false },
+        { "text": "particulate", "bold": true },
+        { "text": "emissions", "bold": false }
+      ],
+      "titleRadius": 232,
+      "techs": ["scrubber", "supplier-audit"],
+      "subWedges": [
+        {
+          "startAngle": 100,
+          "endAngle": 140,
+          "radius": 84,
+          "metric": "14.8 mg/Nm3 (target: 12.0)",
+          "status": "Moderate deviation"
+        }
+      ]
+    },
+    {
+      "id": "effluent-quality",
+      "startAngle": 140,
+      "endAngle": 180,
+      "title": [
+        { "text": "Effluent", "bold": true },
+        { "text": "discharge", "bold": false }
+      ],
+      "titleRadius": 232,
+      "techs": ["solar-ppa"],
+      "subWedges": [
+        {
+          "startAngle": 140,
+          "endAngle": 180,
+          "radius": 54,
+          "metric": "BOD 11 mg/L (limit: 25)",
+          "status": "On-target operation"
+        }
+      ]
+    },
+    {
+      "id": "waste-circularity",
+      "startAngle": 180,
+      "endAngle": 220,
+      "title": [
+        { "text": "Industrial", "bold": false },
+        { "text": "waste &", "bold": true },
+        { "text": "scrap", "bold": false }
+      ],
+      "titleRadius": 238,
+      "techs": [
+        "audit-ledger", "ppe-sensors", "smart-metering", "circular-packaging",
+        "scrubber", "closed-loop-water", "solar-ppa", "heat-recovery"
+      ],
+      "subWedges": [
+        {
+          "startAngle": 180,
+          "endAngle": 200,
+          "radius": 196,
+          "metric": "3.6 kt hazardous / yr (limit: 1.5)",
+          "status": "High-risk zone",
+          "label": ["Hazardous", "scrap"],
+          "labelRadius": 166,
+          "labelColor": "#ffffff"
+        },
+        {
+          "startAngle": 200,
+          "endAngle": 220,
+          "radius": 124,
+          "metric": "16.2 kt non-haz (limit: 12.0)",
+          "status": "Critical deviation",
+          "label": ["Non-haz", "waste"],
+          "labelRadius": 156,
+          "labelColor": "#374151"
+        }
+      ]
+    },
+    {
+      "id": "water-withdrawal",
+      "startAngle": 220,
+      "endAngle": 260,
+      "title": [
+        { "text": "Plant water", "bold": true },
+        { "text": "footprint", "bold": false }
+      ],
+      "titleRadius": 235,
+      "techs": ["zero-waste-sort", "supplier-audit", "ppe-sensors"],
+      "subWedges": [
+        {
+          "startAngle": 220,
+          "endAngle": 240,
+          "radius": 158,
+          "metric": "640k m3 / yr (limit: 420k)",
+          "status": "Critical deviation",
+          "label": ["Process", "intake"],
+          "labelRadius": 132,
+          "labelColor": "#ffffff"
+        },
+        {
+          "startAngle": 240,
+          "endAngle": 260,
+          "radius": 68,
+          "metric": "91% recirculation (target: 85%)",
+          "status": "On-target operation",
+          "label": ["Cooling", "loop"],
+          "labelRadius": 116,
+          "labelColor": "#374151"
+        }
+      ]
+    },
+    {
+      "id": "site-footprint",
+      "startAngle": 260,
+      "endAngle": 300,
+      "title": [
+        { "text": "Site & land", "bold": true },
+        { "text": "occupation", "bold": false }
+      ],
+      "titleRadius": 235,
+      "techs": ["audit-ledger", "supplier-audit", "ppe-sensors", "circular-packaging", "closed-loop-water", "heat-recovery"],
+      "subWedges": [
+        {
+          "startAngle": 260,
+          "endAngle": 300,
+          "radius": 116,
+          "metric": "48.5 ha active (limit: 42.0)",
+          "status": "Moderate deviation"
+        }
+      ]
+    },
+    {
+      "id": "workforce-governance",
+      "startAngle": 300,
+      "endAngle": 340,
+      "title": [
+        { "text": "Safety &", "bold": false },
+        { "text": "governance", "bold": true },
+        { "text": "index", "bold": false }
+      ],
+      "titleRadius": 242,
+      "techs": ["heat-recovery", "closed-loop-water", "scrubber", "ppe-sensors", "zero-waste-sort", "audit-ledger"],
+      "subWedges": [
+        {
+          "startAngle": 300,
+          "endAngle": 320,
+          "radius": 110,
+          "metric": "LTIR 1.45 (limit: 1.20)",
+          "status": "Moderate deviation",
+          "label": ["LTIR &", "ergonomics"],
+          "labelRadius": 154,
+          "labelColor": "#374151"
+        },
+        {
+          "startAngle": 320,
+          "endAngle": 340,
+          "radius": 184,
+          "metric": "74% audited suppliers (target: 95%)",
+          "status": "Critical deviation",
+          "fadeOut": true,
+          "label": ["Supply &", "ethics"],
+          "labelRadius": 158,
+          "labelColor": "#ffffff"
+        }
+      ]
+    }
+  ]
+}
